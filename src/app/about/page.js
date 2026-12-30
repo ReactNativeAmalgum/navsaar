@@ -1,287 +1,61 @@
-"use client";
+import Image from "next/image";
+import ContactBand from "@/components/ContactBand";
+import { site } from "@/data/site";
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import { Pagination } from "swiper/modules";
-import styles from "@/styles/components/Aboutus.module.css";
-import React from "react";
-import { Accordion } from "react-bootstrap";
+export const metadata = {
+  title: "About the studio",
+  description:
+    "Navsaar Studio is an interior design and execution studio in Powai, Mumbai, working since 1996.",
+  alternates: { canonical: "/about" },
+};
 
-export default function Page() {
-  const [activeKey, setActiveKey] = React.useState("0");
-  
-  const steps = [
-    {
-      title: "Concept",
-      content:
-        "Light. God in she’d thing Night itself. There signs him divided tree heaven over also that open seasons doesn’t living isn’t god.",
-    },
-    {
-      title: "Design & Development",
-      content:
-        "From idea to blueprint. Bringing innovation, function, and beauty together into every plan and space.",
-    },
-    {
-      title: "Execution",
-      content:
-        "Where planning meets performance. Quality craftsmanship and attention to detail at every turn.",
-    },
-    {
-      title: "Handover",
-      content:
-        "The final step, delivering your vision — complete, polished, and ready to use.",
-    },
-  ];
+const steps = [
+  ["Meet and measure", "We visit, listen and take the site measurements every later drawing depends on."],
+  ["Plan and model", "You get a layout and a 3D model, often in more than one scheme, and we adjust it with you."],
+  ["Quote", "The work is priced item by item, so you can see what each part costs."],
+  ["Build", "Carpentry, glass, panelling, electrical and painting work follow the approved drawings."],
+  ["Hand over", "We walk through the finished space with you and close the remaining small jobs."],
+];
 
+export default function About() {
   return (
     <>
-      <section className={styles.banner}>
-        <div className={styles.overlay}>
-          <div className={styles.content}>
-            <p className={styles.hello}>Say Hello!</p>
-            <h1 className={styles.title}>Professional & Friendly</h1>
-            <p className={styles.description}>
-              Always happy, enthusiastic and creative, is something to talk
-              about Arquito’s Team.
-            </p>
-          </div>
+      <section className="wrap page-head">
+        <h1>A Powai studio that draws it, then builds it.</h1>
+        <p>Working on homes and shops since {site.since}.</p>
+      </section>
+      <div className="wrap">
+        <Image className="lead-img" src="/work/home-living-2.webp" alt="Living and dining room designed by Navsaar Studio" width={1600} height={1000} priority sizes="(max-width: 1240px) 100vw, 1200px" />
+      </div>
+      <section className="wrap section split">
+        <h2>Design and site work under one roof</h2>
+        <div className="prose">
+          <p>
+            Many interiors go wrong between the drawing and the site. We keep
+            both in the same studio, so the people who drew your kitchen also
+            answer for how it is made.
+          </p>
+          <p>
+            Our work covers complete apartments and single rooms, along with
+            optical stores, salons, cafés and offices. The scale changes. The
+            method does not.
+          </p>
         </div>
       </section>
-
-      <section className="container section_padding">
-        <div className="row">
-          {/* Left Section */}
-          <div className="col-md-6 justify-content-center d-flex ">
-            <div className="border-top border-4 border-warning pt-4 history-wrapper dotted-bg ">
-              <div style={{ paddingLeft: "34px" }}>
-                <p
-                  className="text-secondary text-uppercase mb-2 history-text"
-                  style={{ letterSpacing: "2px" }}
-                >
-                  Our History
-                </p>
-                <h1 className="display-1 mb-0 numYear">25</h1>
-                <h4 className="experince-text">Years Experience</h4>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Section */}
-          <div className={`col-md-6 mt-5 mt-md-0 ${styles.rightSection}`}>
-            <h5 className="mb-4 achivements ">Our Achievements</h5>
-
-            <div className="mb-4">
-              <h2 className="numbers">12,000</h2>
-              <p className="text-muted">
-                Partners worldwide, as well as architects, developers and
-                investors.
-              </p>
-            </div>
-
-            <div className="mb-4">
-              <h2 className="numbers">4,620</h2>
-              <p className="text-muted">
-                Employees & Staffs worldwide at present.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="numbers">2,750</h2>
-              <p className="text-muted">
-                Project completed and delivery on worldwide with more 60
-                countries.
-              </p>
-            </div>
-          </div>
+      <section className="sand">
+        <div className="wrap section split">
+          <h2>How a project runs</h2>
+          <ol className="steps">
+            {steps.map(([title, text]) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
-
-      <section className="container section_padding">
-        <h2 className="label">Our Progress</h2>
-      </section>
-
-      <section className="container py-5">
-        <div className="row align-items-center">
-          {/* Left Side: Custom Accordion */}
-          <div className="col-md-6">
-            <Accordion
-              activeKey={activeKey}
-              onSelect={(key) => setActiveKey(key)}
-            >
-              {steps.map((step, idx) => {
-                const keyStr = idx.toString();
-                const isActive = activeKey === keyStr;
-                return (
-                  <Accordion.Item
-                    eventKey={keyStr}
-                    key={keyStr}
-                    className={
-                      isActive
-                        ? `${styles.accordionItem} ${styles.accordionItemActive}`
-                        : styles.accordionItem
-                    }
-                  >
-                    <Accordion.Header>
-                      {idx + 1}. {step.title}
-                    </Accordion.Header>
-                    <Accordion.Body>{step.content}</Accordion.Body>
-                  </Accordion.Item>
-                );
-              })}
-            </Accordion>
-          </div>
-
-          {/* Right Side: Video */}
-          <div className="col-md-6">
-            <div
-              style={{
-                width: "100%",
-                height: "400px",
-                backgroundColor: "#000",
-                borderRadius: "8px",
-                overflow: "hidden",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <video
-                src="/videos/Progress.webm"
-                autoPlay
-                muted
-                loop
-                playsInline
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
-                preload="metadata"
-              >
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <style jsx global>{`
-        /* ===== General Typography ===== */
-        .history-wrapper {
-          width: 320px;
-        }
-
-        .history-text,
-        .numYear,
-        .numbers {
-          font-family: "Teko", sans-serif;
-          font-weight: 400;
-          color: rgb(242, 74, 0);
-        }
-
-        .history-text {
-          font-size: 24px;
-        }
-
-        .numYear {
-          font-size: 250px;
-        }
-
-        .numbers {
-          font-size: 100px;
-        }
-
-        .experince-text,
-        .achivements {
-          font-family: "Roboto", sans-serif;
-          text-transform: uppercase;
-        }
-
-        .experince-text {
-          color: rgb(242, 74, 0);
-          font-weight: 600;
-          font-size: 24px;
-          letter-spacing: 0.056px;
-        }
-
-        .achivements {
-          font-weight: 500;
-        }
-
-        /* ===== Backgrounds ===== */
-        .dotted-bg,
-        .videoWrapper {
-          background-image: radial-gradient(#ddd 1px, transparent 0);
-          background-size: 10px 10px;
-        }
-
-        /* ===== Video Wrapper (FIXED) ===== */
-        .videoWrapper {
-          position: relative;
-          width: 100%;
-          height: 500px; /* Required height */
-          background-color: #000;
-          overflow: hidden;
-          border-radius: 8px;
-
-          display: flex; /* Fixed comma */
-          align-items: center;
-          justify-content: center;
-        }
-
-        .video-image {
-          position: relative;
-          width: 425px;
-        }
-
-        /* ===== Play Button ===== */
-        .btn-outline-light.rounded-circle.w-40.h-40 {
-          width: 40px;
-          height: 40px;
-          padding: 0;
-          font-size: 1.25rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        /* ===== Accordion Styling ===== */
-        .accordion-button {
-          background-color: transparent !important; /* light pink when closed */
-          color: black !important;
-          box-shadow: none !important;
-        }
-
-        .accordion-button:not(.collapsed) {
-          background-color: transparent !important;
-          color: white !important;
-          box-shadow: none !important;
-        }
-
-        .accordion-button:focus {
-          outline: none !important;
-          box-shadow: none !important;
-          background-color: transparent !important;
-        }
-
-        /* Active Accordion (custom module class) */
-        .${styles.accordionItemActive} .accordion-button:not(.collapsed) {
-          background-color: transparent !important;
-          color: rgb(242, 74, 0) !important;
-          padding-right: 30px;
-          margin: 0;
-          font-size: 18px;
-          font-weight: 600;
-          text-transform: uppercase;
-        }
-
-        .${styles.accordionItemActive}
-          .accordion-button:not(.collapsed)::after {
-          filter: invert(1);
-        }
-      `}</style>
+      <ContactBand />
     </>
   );
 }

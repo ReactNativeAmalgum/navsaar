@@ -1,55 +1,69 @@
-// src/app/layout.js
-import { Geist, Geist_Mono, Teko, Roboto } from "next/font/google";
-import Footer from "./components/Footer";
-import Navbar from "./components/Navbar";
-// In layout.js (or _app.js)
-import "bootstrap/dist/css/bootstrap.min.css";
+import { Newsreader, Figtree } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { site } from "@/data/site";
 
-const teko = Teko({
-  variable: "--font-teko",
+const display = Newsreader({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
+const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const roboto = Roboto({
-  variable: "--font-roboto",
-  subsets: ["latin"],
-});
+const description =
+  "Navsaar Studio designs and builds homes, shops, salons and cafés in Mumbai. Based in Powai, working since 1996.";
 
 export const metadata = {
-  title: "Navsaar Architecture",
-  description: "Architecture Studio",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Navsaar Studio | Interior designers in Powai, Mumbai",
+    template: "%s | Navsaar Studio",
+  },
+  description,
+  openGraph: {
+    siteName: site.name,
+    type: "website",
+    locale: "en_IN",
+    images: ["/work/home-living-1.webp"],
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: site.name,
+  description,
+  url: site.url,
+  logo: `${site.url}/logo.png`,
+  image: `${site.url}/work/home-living-1.webp`,
+  telephone: `+91${site.phone}`,
+  foundingDate: String(site.since),
+  areaServed: site.city,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.area,
+    addressLocality: site.city,
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+  ...(site.email && { email: site.email }),
+  ...(site.instagram && { sameAs: [site.instagram] }),
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* ✅ Add Linearicons */}
-        <link
-          rel="stylesheet"
-          href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css"
-        />
-      </head>
-
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${teko.variable} ${roboto.variable}`}
-        style={{ overflowX: "hidden", backgroundColor: "#fff", color: "#000" }}
-      >
+    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
         <Navbar />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </body>
     </html>
   );
